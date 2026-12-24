@@ -54,7 +54,7 @@ For every feature, route, component, API call, state flow, or UI system touched:
 
 ## Skills
 
-Project skills live in `.agents/skills` (also symlinked at `.claude/skills`): `ask`, `code-comments-and-docstrings`, `commits`, `human-writing`, `performance-a11y`, `shadcn`, `svelte-code-writer`, `svelte-core-bestpractices`, `sveltekit-best-practices`, `task-generator`, `testing`, `ui-testing`, `writing-great-skills`. Load the relevant skill before working in its area.
+Project skills live in `.agents/skills` (also symlinked at `.claude/skills`): `ask`, `checkout-payments`, `code-comments-and-docstrings`, `commits`, `ecommerce-design`, `human-writing`, `performance-a11y`, `product-images`, `seo-structured-data`, `shadcn`, `svelte-code-writer`, `svelte-core-bestpractices`, `sveltekit-best-practices`, `task-generator`, `testing`, `ui-testing`, `writing-great-skills`. Load the relevant skill before working in its area.
 
 ## Known Problem/Solution Patterns
 
