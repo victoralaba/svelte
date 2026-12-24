@@ -159,6 +159,7 @@
           {#each locales as locale (locale)}
             <a
               href={localizeHref("/", { locale })}
+              data-sveltekit-reload
               aria-current={getLocale() === locale ? "true" : undefined}
               class="rounded px-2 py-1 font-mono uppercase transition-colors {getLocale() === locale
                 ? 'bg-primary text-primary-foreground'
