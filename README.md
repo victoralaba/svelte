@@ -53,3 +53,18 @@ Each add-on is isolated so projects that don't need it can remove it cleanly:
 - **TanStack Query:** remove `src/lib/query/`, `QueryClientProvider` from `src/routes/+layout.svelte`, and `@tanstack/svelte-query` / `@tanstack/svelte-query-devtools`.
 - **Forms (Superforms):** remove `formsnap`, `sveltekit-superforms`, and `zod` (if unused elsewhere) and update `knip.json` and `src/routes/+page.server.ts` / `+page.svelte`.
 - **OpenAPI:** remove `openapi.json`, `openapi-ts.config.ts`, `src/lib/api/`, the `no-restricted-imports` rule in `eslint.config.js`, `api:*` scripts in `package.json`, and `@hey-api/openapi-ts`.
+
+## Optional extras (delete what you don't need)
+
+Carried over from the ecommerce project. All are inert until configured.
+
+| Extra                                    | Files                                                                                                                         | Remove with                                                                   |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Sentry (lazy browser SDK, PII scrub)     | `src/hooks.client.ts`, `src/lib/sentry*.ts`, Sentry plugin in `vite.config.ts` (only active when `SENTRY_AUTH_TOKEN` is set)  | `pnpm remove @sentry/sveltekit`                                               |
+| Umami analytics helpers                  | `src/lib/umami.ts`                                                                                                            | delete file + spec                                                            |
+| Money, phone, password strength          | `src/lib/{money,phone,password-strength}.ts`                                                                                  | `pnpm remove dinero.js libphonenumber-js @zxcvbn-ts/*`                        |
+| API error model                          | `src/lib/api/errors.ts`                                                                                                       | keep; `network-error.ts` depends on it                                        |
+| Markdown pages (mdsvex), enhanced images | `vite.config.ts`                                                                                                              | `pnpm remove -D mdsvex @sveltejs/enhanced-img`                                |
+| Blog + IndexNow scripts                  | `scripts/blog-create.mjs`, `scripts/indexnow.mjs` (`pnpm blog:create "Title"`, `pnpm indexnow`)                               | delete scripts and `package.json` entries; set `INDEXNOW_HOST`/`INDEXNOW_KEY` |
+| Attribution guard                        | `scripts/check-attribution.mjs`, lefthook `commit-msg`                                                                        | delete both                                                                   |
+| Unused UI deps                           | `thumbhash`, `embla-carousel-svelte`, `motion`, `uqr`, `jwt-decode`, `runed`, `schema-dts`, `@tailwindcss/{forms,typography}` | `pnpm remove <name>` (`pnpm knip` lists unused)                               |

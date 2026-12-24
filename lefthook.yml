@@ -14,6 +14,11 @@ pre-commit:
       # naming an ignored file is itself a warning.
       run: pnpm exec eslint --no-warn-ignored --max-warnings 0 {staged_files}
 
+commit-msg:
+  commands:
+    attribution:
+      run: node scripts/check-attribution.mjs --message {1}
+
 pre-push:
   commands:
     check:
