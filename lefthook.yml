@@ -1,0 +1,20 @@
+# Install with `pnpm exec lefthook install` once this folder is a git repository root.
+pre-commit:
+  parallel: true
+  commands:
+    format:
+      glob: "*.{js,ts,svelte,css,json,md}"
+      exclude:
+        - "CLAUDE.md"
+      run: pnpm exec prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+    lint:
+      glob: "*.{js,ts,svelte}"
+      # Staged files may include ones ESLint ignores on purpose (e.g. the generated client), and
+      # naming an ignored file is itself a warning.
+      run: pnpm exec eslint --no-warn-ignored --max-warnings 0 {staged_files}
+
+pre-push:
+  commands:
+    check:
+      run: pnpm check

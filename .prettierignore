@@ -1,0 +1,17 @@
+src/paraglide
+src/lib/api/generated
+worker-configuration.d.ts
+pnpm-lock.yaml
+.svelte-kit
+build
+project.inlang/cache
+project.inlang/.meta.json
+project.inlang/README.md
+.agents
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.gemini
+.trail
+.vscode
+openapi.json

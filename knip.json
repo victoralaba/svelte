@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": ["src/hooks*.ts"],
+  "ignoreIssues": {
+    "src/lib/api/generated/**": ["exports", "types", "duplicates"],
+    "src/lib/components/ui/**": ["exports", "types"],
+    "tsconfig.json": ["unlisted"]
+  },
+  "ignoreFiles": ["src/lib/api/generated/**", "src/lib/components/ui/**", ".trail/**"],
+  "ignoreDependencies": ["@tanstack/svelte-query-devtools", "formsnap", "sveltekit-superforms"]
+}

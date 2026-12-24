@@ -1,0 +1,13 @@
+node_modules
+.output
+.wrangler
+/.svelte-kit
+/build
+.DS_Store
+.env
+.env.*
+!.env.example
+test-results
+playwright-report
+/src/paraglide
+project.inlang/cache
