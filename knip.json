@@ -3,9 +3,28 @@
   "entry": ["src/hooks*.ts"],
   "ignoreIssues": {
     "src/lib/api/generated/**": ["exports", "types", "duplicates"],
+    "src/lib/api/{client,errors,index}.ts": ["exports"],
     "src/lib/components/ui/**": ["exports", "types"],
+    "src/lib/phone.ts": ["exports"],
+    "src/lib/sentry.client.ts": ["exports"],
+    "src/lib/utils.ts": ["types"],
     "tsconfig.json": ["unlisted"]
   },
-  "ignoreFiles": ["src/lib/api/generated/**", "src/lib/components/ui/**", ".trail/**"],
-  "ignoreDependencies": ["@tanstack/svelte-query-devtools", "formsnap", "sveltekit-superforms"]
+  "ignoreFiles": ["src/lib/api/generated/**"],
+  "ignoreDependencies": [
+    "@tailwindcss/forms",
+    "@tailwindcss/typography",
+    "@tanstack/svelte-query-devtools",
+    "axe-core",
+    "bits-ui",
+    "embla-carousel-svelte",
+    "formsnap",
+    "jwt-decode",
+    "motion",
+    "runed",
+    "schema-dts",
+    "tailwind-variants",
+    "thumbhash",
+    "uqr"
+  ]
 }
