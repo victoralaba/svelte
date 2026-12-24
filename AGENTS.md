@@ -54,7 +54,19 @@ For every feature, route, component, API call, state flow, or UI system touched:
 
 ## Skills
 
-Project skills live in `.agents/skills` (also symlinked at `.claude/skills`). Load the relevant skill before working in its area.
+Project skills live in `.agents/skills` (also symlinked at `.claude/skills`): `ask`, `code-comments-and-docstrings`, `commits`, `human-writing`, `performance-a11y`, `shadcn`, `svelte-code-writer`, `svelte-core-bestpractices`, `sveltekit-best-practices`, `task-generator`, `testing`, `ui-testing`, `writing-great-skills`. Load the relevant skill before working in its area.
+
+## Known Problem/Solution Patterns
+
+`.agents/resources/solution/` is the **solution archive** — catalogued problem → root-cause → fix patterns.
+
+- Before debugging a non-trivial frontend bug, grep `.agents/resources/solution/` for the symptom, error text, or mechanism (e.g., `grep -ril "effect" .agents/resources/solution/`).
+- After resolving a bug whose root cause was non-obvious from reading the code once, or that recurred in the same session, add a new entry following `.agents/resources/solution/AGENTS.md` and index it there.
+- `src/lib/testing/solution-archive.spec.ts` checks that every file is listed once, every listed file exists, and every entry has the required frontmatter.
+
+## Termux / Android Environment
+
+When developing on Termux / Android, see [`.agents/references/termux-environment.md`](.agents/references/termux-environment.md) and run commands inside `proot-distro login ubuntu` rather than native Termux Node.js.
 
 ## Response Discipline
 
