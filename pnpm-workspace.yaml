@@ -5,3 +5,8 @@ allowBuilds:
   esbuild: true
   lefthook: true
   workerd: true
+
+minimumReleaseAgeExclude:
+  - "@lucide/svelte@1.96.0"
+  - knip@6.58.0
+  - tailwind-variants@4.2.0

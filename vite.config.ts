@@ -2,34 +2,12 @@ import { enhancedImages } from "@sveltejs/enhanced-img";
 import { paraglideVitePlugin } from "@inlang/paraglide-js";
 import adapter from "@sveltejs/adapter-cloudflare";
 import { sveltekit } from "@sveltejs/kit/vite";
-import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
 import { sentrySvelteKit } from "@sentry/sveltekit/vite";
-import { mdsvex, type MdsvexOptions } from "mdsvex";
+import { mdsvex } from "mdsvex";
 import tailwindcss from "@tailwindcss/vite";
 import { playwright } from "@vitest/browser-playwright";
 import { msw } from "msw/vite";
 import { defineConfig } from "vitest/config";
-
-/**
- * Wraps mdsvex so Svelte 5 compiles its frontmatter in runes mode: it swaps the deprecated
- * `<script context="module">` for `<script module>`. Markdown pages (.svx, .md) are optional;
- * remove this and the extensions below if the project has none.
- */
-function mdsvexRunes(options?: MdsvexOptions) {
-  const processor = mdsvex({ layoutPropForwarding: "runes", ...options });
-  return {
-    name: "mdsvex-runes",
-    markup: async ({ content, filename }: { content: string; filename?: string }) => {
-      if (!filename || (!filename.endsWith(".svx") && !filename.endsWith(".md"))) return undefined;
-      const result = await processor.markup({ content, filename });
-      if (!result) return undefined;
-      return {
-        ...result,
-        code: result.code.replaceAll('<script context="module">', "<script module>"),
-      };
-    },
-  };
-}
 
 export default defineConfig(({ command }) => ({
   plugins: [
@@ -40,6 +18,8 @@ export default defineConfig(({ command }) => ({
       outdir: "./src/paraglide",
       strategy: ["url", "cookie", "baseLocale"],
     }),
+    // Markdown pages (.svx, .md) are optional: remove this plugin and the extensions below if unused.
+    mdsvex({ extensions: [".svx", ".md"] }),
     enhancedImages(),
     tailwindcss(),
     // Must precede sveltekit(). Only added when SENTRY_AUTH_TOKEN is set: without a token the
@@ -57,7 +37,6 @@ export default defineConfig(({ command }) => ({
     // SvelteKit 3 has no svelte.config.js: configuration is passed here.
     sveltekit({
       extensions: [".svelte", ".svx", ".md"],
-      preprocess: [mdsvexRunes({ extensions: [".svx", ".md"] }), vitePreprocess()],
       // workerd's platformProxy only starts for `vite dev` and `vite preview`, which Vitest and
       // constrained kernels (e.g. Android proot) cannot run. Builds always keep the adapter so
       // `.svelte-kit/cloudflare` is emitted.

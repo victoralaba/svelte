@@ -2,7 +2,7 @@
 
 > **Required first step for every new project:** Rewrite [`.agents/references/principles.md`](.agents/references/principles.md) before starting feature work. Replace every `TEMPLATE` section with this project's actual first principles (`F`), constraints (`C`), decision order (`D`), and architecture rules (`A`). Do not leave template placeholders in place once a project starts building real features.
 
-This repo is a SvelteKit 3 + Svelte 5 (runes only) frontend on Cloudflare Pages, with Tailwind CSS 4, TypeScript, shadcn-svelte (`bits-ui`), Paraglide i18n, TanStack Query, Superforms + Zod, and OpenAPI client generation.
+This repo is a SvelteKit 3 + Svelte 5 (runes only) frontend on Cloudflare Workers, with Tailwind CSS 4, TypeScript, shadcn-svelte (`bits-ui`), Paraglide i18n, TanStack Query, Superforms + Zod, and OpenAPI client generation.
 
 ## Governing principles
 
@@ -13,12 +13,12 @@ If `AGENTS.md` and `principles.md` disagree, `principles.md` wins and this file 
 ## Commands
 
 - `pnpm dev`: local dev server
-- `pnpm check`: `wrangler types --check`, Paraglide compile, `svelte-kit sync`, and `svelte-check --fail-on-warnings` (run `pnpm gen` after editing `wrangler.jsonc`)
+- `pnpm check`: Paraglide compile, `svelte-kit sync`, and `svelte-check --fail-on-warnings`
 - `pnpm lint` / `pnpm format`: Prettier + ESLint (`--max-warnings 0`)
 - `pnpm knip`: unused files, exports, and dependencies
 - `pnpm test:unit`: Vitest (browser project for `*.svelte.spec.ts`, node project for `*.spec.ts`)
 - `pnpm test:e2e`: Playwright (`e2e/*.e2e.ts`) with `@axe-core/playwright`
-- `pnpm build` / `pnpm preview`: Cloudflare Pages production build and local preview
+- `pnpm build` / `pnpm preview`: Cloudflare Workers production build and local preview
 - `pnpm check:i18n` / `pnpm lint:i18n`: Paraglide message and dynamic-access checks
 - `pnpm api:generate` / `pnpm api:check`: regenerate `src/lib/api/generated` from `openapi.json`, and fail if it drifted
 

@@ -110,7 +110,7 @@
 
   const workspaceFiles = [
     { path: "vite.config.ts", note: "paraglide + tailwind + cloudflare" },
-    { path: "wrangler.jsonc", note: "pages output & bindings" },
+    { path: "cloudflare.config.ts", note: "worker config & bindings" },
     { path: "openapi.json", note: "single wire contract" },
     { path: "src/lib/api/index.ts", note: "typed SDK boundary" },
     { path: ".agents/references/principles.md", note: "rewrite per project" },

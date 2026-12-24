@@ -7,9 +7,8 @@ export default [
     ignores: [
       "src/paraglide/**",
       "src/lib/api/generated/**",
-      "worker-configuration.d.ts",
       "node_modules/**",
-      ".wrangler/**",
+      ".cloudflare/**",
       ".svelte-kit/**",
       "test-results/**",
     ],

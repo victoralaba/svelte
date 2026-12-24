@@ -10,9 +10,8 @@ export default defineConfig(
     ignores: [
       "src/paraglide/**",
       "src/lib/api/generated/**",
-      "worker-configuration.d.ts",
       ".svelte-kit/**",
-      ".wrangler/**",
+      ".cloudflare/**",
       "test-results/**",
       ".trail/**",
     ],

@@ -1,6 +1,6 @@
 # Termux / Android Environment Guide
 
-When running in Termux on Android (`uname -o` is `Android`, `process.platform === "android"`), native Termux Node.js cannot load `@cloudflare/workerd` (`Unsupported platform: android arm64 LE`), which blocks `vite.config.ts`, `vitest`, `wrangler`, and `playwright`.
+When running in Termux on Android (`uname -o` is `Android`, `process.platform === "android"`), native Termux Node.js cannot load `@cloudflare/workerd` (`Unsupported platform: android arm64 LE`), which blocks `vite.config.ts`, `vitest`, and `playwright`.
 
 Use the pre-configured `proot-distro` `ubuntu` (`linux-arm64`) container instead.
 

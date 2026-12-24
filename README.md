@@ -1,11 +1,11 @@
 # Svelte Template
 
-Single-app starter template for **SvelteKit 3 + Svelte 5 (runes only)** frontends deployed on **Cloudflare Pages**.
+Single-app starter template for **SvelteKit 3 + Svelte 5 (runes only)** frontends deployed on **Cloudflare Workers**.
 
 ## Included
 
 - **Core:** SvelteKit 3, Svelte 5 (runes enforced), Vite 8, TypeScript 6, pnpm, `#lib/*` imports
-- **Adapter:** `@sveltejs/adapter-cloudflare` + `wrangler.jsonc`
+- **Adapter:** `@sveltejs/adapter-cloudflare` + `cloudflare.config.ts`
 - **Styling & UI:** Tailwind CSS 4, `tw-animate-css`, `mode-watcher`, Geist variable fonts, `shadcn-svelte` (`components.json`, `bits-ui`, `tailwind-variants`, `clsx`, `tailwind-merge`, `@lucide/svelte`, `svelte-sonner`)
 - **i18n:** Paraglide (`project.inlang/`, `messages/`, `src/hooks.ts`, `src/hooks.server.ts`, `eslint.paraglide.config.mjs`)
 - **Server/Client Data:** `@tanstack/svelte-query` (per-load `QueryClient` factory) + `@tanstack/svelte-query-devtools`
@@ -27,7 +27,7 @@ pnpm dev
 
 Rewrite [`.agents/references/principles.md`](.agents/references/principles.md) with your project's first principles, constraints, and decision order. `AGENTS.md` requires this before feature work.
 
-Update `name` in `package.json` and `wrangler.jsonc`, then run `pnpm gen` if you change Cloudflare bindings.
+Update `name` in `package.json` and `cloudflare.config.ts`.
 
 ## Scripts
 
@@ -43,7 +43,7 @@ Update `name` in `package.json` and `wrangler.jsonc`, then run `pnpm gen` if you
 | `pnpm api:generate`                  | Regenerate `src/lib/api/generated` from `openapi.json`                                       |
 | `pnpm api:check`                     | Verify generated client matches `openapi.json`                                               |
 | `pnpm check:i18n` / `pnpm lint:i18n` | Validate Paraglide messages and prevent dynamic key access                                   |
-| `pnpm build` / `pnpm preview`        | Build for Cloudflare Pages and preview locally                                               |
+| `pnpm build` / `pnpm preview`        | Build for Cloudflare Workers and preview locally                                             |
 
 ## Removing optional add-ons
 
