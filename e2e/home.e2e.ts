@@ -7,7 +7,7 @@ test("home page renders, switches locale, submits form, and passes axe", async (
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Ship modern Svelte frontends"
   );
-  await expect(page.getByText("ok")).toBeVisible();
+  await expect(page.getByText("ok", { exact: true })).toBeVisible();
 
   const a11y = await new AxeBuilder({ page }).analyze();
   expect(a11y.violations).toEqual([]);
